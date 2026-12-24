@@ -14,7 +14,7 @@
     "soil moisture",
     "dry spells"
   ],
-  "icon": "sun",
+  "icon": "map",
   "url": "/droughtclock/",
   "source": "https://github.com/jsdyer/droughtclock",
   "hosting": "project",
