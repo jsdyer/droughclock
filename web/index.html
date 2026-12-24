@@ -1,40 +1,52 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Compare Canadian drought history by community and month · CoolCode</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><b>{{TITLE}}</b><a href="#notes">How it works ↓</a></header>
+<main id="main">
+<div class="hero"><div><div class="over">Canadian Drought Monitor <span id="years"></span></div>
+<h1>How long did the drought last?</h1><p>{{DESCRIPTION}}</p>
+{{COMMITMENTS}}</div><div class="buttons"><button id="share" disabled>Copy link</button><button id="csv" disabled>Save CSV ↓</button></div></div>
+<div id="loading" role="status">Loading the saved Canadian Drought Monitor maps…</div>
+<noscript>The interactive calendar needs JavaScript. The source maps are linked below.</noscript>
+<div id="app" hidden>
+<div class="controls">
+<div class="quick"><span>Try a pair</span><div id="pairs"></div></div>
+<div class="time"><div><label for="month">Inspect month</label><select id="month"></select></div>
+<div class="scrub"><button id="prev" aria-label="Previous month">−</button><input id="line" type="range" min="0" aria-label="Move through the monthly maps"><button id="next" aria-label="Next month">+</button></div>
+<button id="latest">Latest</button><div class="level"><label for="threshold">Count consecutive months in</label><select id="threshold"><option value="1">D1 or worse · Moderate drought</option><option value="2">D2 or worse · Severe drought</option><option value="3">D3 or worse · Extreme drought</option><option value="4">D4 · Exceptional drought</option></select></div></div>
+</div>
+<div id="places" class="pair"></div>
+<div class="legend" id="legend"></div>
+<div class="caption" id="result" role="status"></div>
+<section class="history"><div class="heading"><div><div class="over">Every monthly map</div><h2>Two places, side by side</h2></div><button id="order">Oldest first</button></div>
+<p>Choose any square to inspect both places that month. A black outline marks your selection. The numbers show drought class, not rainfall totals.</p>
+<div id="calendars" class="pair"></div></section>
+<section class="trace"><h2>Check the comparison</h2><div id="evidence"></div>
+<div id="revision"></div>
+<p><a href="./data/samples.json">All point samples · JSON</a> · <a href="./data/status.json">Check date and file hash</a> · <a href="https://agriculture.canada.ca/atlas/data_donnees/canadianDroughtMonitor/data_donnees/tif/">AAFC map archive</a></p>
+</section></div>
+<section id="notes"><h2>What the colours mean</h2>
+<p>Each ring reads clockwise from January at the top. Darker colours mark more severe conditions. D0 means abnormally dry. Drought begins at D1. Each observation is a monthly regional assessment. A month below the threshold ends a run. A missing or unanalysed month breaks it, and equal records show the most recent run.</p>
+<p>One point represents each place. We sample the cell containing its GeoNames coordinates on each Agriculture and Agri-Food Canada map. Grids have 5,000-metre cells in Web Mercator, with shorter ground distances at higher latitudes. Samples close to shorelines and category boundaries may differ from nearby points.</p>
+<p>“No label” means the point falls within the map frame but has no D0–D4 designation. Background can include water or unmapped areas. A dash marks a missing map, an out-of-frame point or an area labelled as unanalysed. Northern coverage is especially limited. These maps cannot establish local water restrictions, well levels or soil conditions on a particular property.</p>
+<p>Source maps combine precipitation, temperature, vegetation and other indicators. See the <a href="https://agriculture.canada.ca/en/agriculture-and-environment/drought-watch-and-agroclimate/canadian-drought-monitor">Canadian Drought Monitor</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Community names and coordinates adapted from <a href="https://download.geonames.org/export/dump/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Searches run on your device. The link stores your selected places, month and threshold after the #. The page loads saved records and the shared CoolCode counter. No address or GPS location is required.</p>
+<p>Related tools &nbsp; <a href="/weatherarchive/">Weather Archive</a> · <a href="/harvestcompare/">Harvest Compare</a> · <a href="/riverpulse/">River Pulse</a> · <a href="/firefootprints/">Fire Footprints</a></p>
+</section>
+<!-- common-use-links -->
+</main>
+<footer><a href="{{SOURCE_URL}}">Code and collection notes</a> {{ISSUE_LINK}}</footer>
+<template id="place">
+<article>
+<div class="search"><label><span></span><input type="search" autocomplete="off" placeholder="Find a town, city or village" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"></label><div role="listbox" hidden></div></div>
+<div class="display"><svg viewBox="0 0 240 240" class="clock" role="img"></svg><div class="summary"></div></div>
+<div class="records"></div></article></template>
+</body></html>

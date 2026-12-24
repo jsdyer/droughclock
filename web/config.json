@@ -1,0 +1,8 @@
+{
+  "examples": [
+    ["BC Interior",5989045,5990579],
+    ["Prairies",6141256,6183235],
+    ["Coast to coast",6049429,5935277],
+    ["Toronto & Montréal",6167865,6077243]
+  ]
+}
