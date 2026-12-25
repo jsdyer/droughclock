@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Compare Canadian drought history by community and month · CoolCode</title>
 <link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio.css">
 <script type="module" src="./app.mjs"></script>
 {{VISIT_COUNTER}}
 </head>
@@ -13,37 +14,115 @@
 <main id="main">
 <div class="hero"><div><div class="over">Canadian Drought Monitor <span id="years"></span></div>
 <h1>How long did the drought last?</h1><p>{{DESCRIPTION}}</p>
-{{COMMITMENTS}}</div><div class="buttons"><button id="share" disabled>Copy link</button><button id="csv" disabled>Save CSV ↓</button></div></div>
+{{COMMITMENTS}}</div></div>
 <div id="loading" role="status">Loading the saved Canadian Drought Monitor maps…</div>
 <noscript>The interactive calendar needs JavaScript. The source maps are linked below.</noscript>
 <div id="app" hidden>
-<div class="controls">
-<div class="quick"><span>Try a pair</span><div id="pairs"></div></div>
-<div class="time"><div><label for="month">Inspect month</label><select id="month"></select></div>
-<div class="scrub"><button id="prev" aria-label="Previous month">−</button><input id="line" type="range" min="0" aria-label="Move through the monthly maps"><button id="next" aria-label="Next month">+</button></div>
-<button id="latest">Latest</button><div class="level"><label for="threshold">Count consecutive months in</label><select id="threshold"><option value="1">D1 or worse · Moderate drought</option><option value="2">D2 or worse · Severe drought</option><option value="3">D3 or worse · Extreme drought</option><option value="4">D4 · Exceptional drought</option></select></div></div>
+<div id="studio">
+ <div id="pickers">
+  <div id="lookup"></div>
+  <button id="challenge" class="gold">Play 5 rounds →</button>
+ </div>
+ <div id="racehead" hidden>
+  <b id="progress"></b><button id="leave">Explore all places</button>
+ </div>
+ <div id="question" hidden>
+  <h2 tabindex="-1" id="qTitle">Which place had the longer drought?</h2>
+  <p id="rules"></p>
+  <div id="options"></div>
+  <button id="tie">Both the same</button>
+ </div>
+ <div id="comparison">
+  <div id="verdict" hidden><b id="answer" tabindex="-1"></b><button class="gold" id="advance">Next round →</button></div>
+  <div class="period"><span id="span"></span><b id="position"></b></div>
+  <div id="views"></div>
+  <div class="timeline">
+   <button id="play" class="gold">▶︎ Play</button>
+   <div class="scrub">
+    <button id="prev" aria-label="Previous month">−</button>
+    <input id="line" type="range" min="0" aria-label="Move through the monthly maps">
+    <button id="next" aria-label="Next month">+</button>
+   </div>
+   <select id="month" aria-label="Inspect month"></select>
+   <button id="latest">Latest</button>
+  </div>
+  <div class="bottomline">
+   <label id="level">Count months at
+    <select id="threshold"><option value="1">D1+ · Moderate drought</option><option value="2">D2+ · Severe drought</option><option value="3">D3+ · Extreme drought</option><option value="4">D4 · Exceptional drought</option></select>
+   </label>
+   <p id="reading"></p>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="caution">Each mark is one month at a regional map point. Drought starts at D1. Colours show the level assigned by the Canadian Drought Monitor. <a href="#notes">How to read it</a></p>
+  <div class="buttons"><a href="#evidence">Check the maps ↓</a><button id="share" disabled>Copy link</button><button id="csv" disabled>Save CSV ↓</button></div>
+ </div>
 </div>
-<div id="places" class="pair"></div>
-<div class="legend" id="legend"></div>
-<div class="caption" id="result" role="status"></div>
+<div id="deeper">
+ <div class="quick"><span>Try a pair</span><div id="pairs"></div></div>
+ <div id="places" class="pair"></div>
+ <div class="caption" id="result" role="status"></div>
+
 <section class="history"><div class="heading"><div><div class="over">Every monthly map</div><h2>Two places, side by side</h2></div><button id="order">Oldest first</button></div>
-<p>Choose any square to inspect both places that month. A black outline marks your selection. The numbers show drought class, not rainfall totals.</p>
+<p>Choose any square to inspect both places that month. A black outline marks your selection. Numbers show the monthly drought class.</p>
 <div id="calendars" class="pair"></div></section>
-<section class="trace"><h2>Check the comparison</h2><div id="evidence"></div>
+<section class="trace" id="trace"><h2>Check the comparison</h2><div id="evidence"></div>
 <div id="revision"></div>
 <p><a href="./data/samples.json">All point samples · JSON</a> · <a href="./data/status.json">Check date and file hash</a> · <a href="https://agriculture.canada.ca/atlas/data_donnees/canadianDroughtMonitor/data_donnees/tif/">AAFC map archive</a></p>
-</section></div>
+</section></div></div>
 <section id="notes"><h2>What the colours mean</h2>
-<p>Each ring reads clockwise from January at the top. Darker colours mark more severe conditions. D0 means abnormally dry. Drought begins at D1. Each observation is a monthly regional assessment. A month below the threshold ends a run. A missing or unanalysed month breaks it, and equal records show the most recent run.</p>
+<p>The replay colours the illustrated countryside by each monthly map class. The landscape is symbolic. A bracket marks the longest observed run at the selected threshold across the displayed period. The vertical line shows that month. Both the clock and replay use the same period. Each ring reads clockwise from January at the top. Darker colours mark more severe conditions. D0 means abnormally dry. Drought begins at D1. Each observation is a monthly regional assessment. A month below the threshold ends a run. A missing or unanalysed month breaks it, and equal records show the most recent run.</p>
 <p>One point represents each place. We sample the cell containing its GeoNames coordinates on each Agriculture and Agri-Food Canada map. Grids have 5,000-metre cells in Web Mercator, with shorter ground distances at higher latitudes. Samples close to shorelines and category boundaries may differ from nearby points.</p>
 <p>“No label” means the point falls within the map frame but has no D0–D4 designation. Background can include water or unmapped areas. A dash marks a missing map, an out-of-frame point or an area labelled as unanalysed. Northern coverage is especially limited. These maps cannot establish local water restrictions, well levels or soil conditions on a particular property.</p>
 <p>Source maps combine precipitation, temperature, vegetation and other indicators. See the <a href="https://agriculture.canada.ca/en/agriculture-and-environment/drought-watch-and-agroclimate/canadian-drought-monitor">Canadian Drought Monitor</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Community names and coordinates adapted from <a href="https://download.geonames.org/export/dump/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p>Searches run on your device. The link stores your selected places, month and threshold after the #. The page loads saved records and the shared CoolCode counter. No address or GPS location is required.</p>
+<p>Searches run on your device. The link stores the selected places, month, threshold and any fixed replay edition after the #. Game scores stay in this page until you leave the game or reload. The page loads saved records and the shared CoolCode counter. No address or GPS location is required.</p>
 <p>Related tools &nbsp; <a href="/weatherarchive/">Weather Archive</a> · <a href="/harvestcompare/">Harvest Compare</a> · <a href="/riverpulse/">River Pulse</a> · <a href="/firefootprints/">Fire Footprints</a></p>
 </section>
 <!-- common-use-links -->
 </main>
 <footer><a href="{{SOURCE_URL}}">Code and collection notes</a> {{ISSUE_LINK}}</footer>
+<template id="scene">
+<div class="scene" data-code=".">
+ <svg aria-hidden="true" viewBox="0 0 480 123" preserveAspectRatio="xMidYMax slice">
+  <rect width="480" height="123" class="sky"/>
+  <g class="terrain" stroke-linejoin="round">
+   <circle cx="310" cy="42" r="29" fill="#ffefb0"/>
+   <path fill="#fffbe8" d="M86 29q0-6 7-6h17q5-13 19-13 15 0 20 12h8q9 0 9 7ZM357 19q0-5 5-5h10q5-10 15-10 12 0 16 9h12q5 0 5 6Z"/>
+   <path d="M0 80 45 41l15 10 16-5 42 34 79-57 39 33 25-17 68 43 48-34 14 10 38-26 51 33v58H0Z" class="hills" />
+   <path d="m167 45 30-22 28 24-20-9-7 7-10-6ZM401 51l28-19 24 16-19-7-6 6-5-5Z" fill="#fffae1"/>
+   <path d="M0 52q89 46 180 28 98-25 174-12 78 17 126-13v68H0Z" class="valley"/>
+   <path d="M0 70q128 28 230 12 116-15 250 0v41H0Z" class="field"/>
+   <path d="M55 125q36-18 130-35M116 127q39-25 90-36M192 129q2-23 44-38M267 128q-32-27-13-38M346 130q-48-24-65-38M429 128q-68-25-115-38" fill="none" opacity=".48" stroke="#fff8c8" stroke-width="7"/>
+   <g transform="translate(312,41)">
+    <rect x="0" y="27" width="74" height="29" rx="1" fill="#fff0c3"/>
+    <path fill="#dc5530" d="M-6 30 9 12h56l13 18Z"/>
+    <path fill="#ff8353" d="M43 29 59 12l15 17v27H43Z"/>
+    <path fill="#153a3a" d="M51 56V37h15v19ZM9 37h9v10H9ZM25 37h9v10h-9ZM63 12V4h6v14Z"/>
+    <rect x="80" y="13" width="18" height="42" fill="#ffefd5"/>
+    <path d="M77 14q12-23 24 0Z" fill="#9e3f31"/>
+    <path stroke="#152f36" stroke-width="3" d="M88 20v34"/>
+   </g>
+   <path d="M0 100q76-25 149 5 36 18 140 18H0ZM294 123q91-35 186-23v23Z" class="front"/>
+   <g fill="#123837">
+    <path d="M49 100 62 77H56l12-22 13 22h-6l15 23ZM83 104l20-31H92l18-36 17 36h-8l16 31ZM405 100l14-24h-6l12-25 12 25h-7l13 24Z"/>
+    <path stroke="#123837" stroke-width="5" d="M68 88v21m42-31v36m315-22v14"/>
+   </g>
+   <g stroke="#233f36" stroke-width="4" stroke-linecap="round" fill="none"><path d="m20 105 123 11M31 97v15m26-13v17m25-14v14m26-12v16m25-13v15"/></g>
+  </g>
+ </svg>
+ <div class="badge"></div>
+</div>
+</template>
+<template id="land">
+ <div class="land">
+  <div class="nameplate"></div>
+  <div class="readings">
+   <div><small>Current run</small><b class="run"></b><span class="started"></span></div>
+   <div><small>Longest run</small><b class="best"></b><span class="when"></span></div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="marks"></div><i class="bracket"></i><i class="needle"></i></div>
+  <div class="actionline"><button class="replayRun"></button><span class="gaps"></span></div>
+ </div>
+</template>
 <template id="place">
 <article>
 <div class="search"><label><span></span><input type="search" autocomplete="off" placeholder="Find a town, city or village" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"></label><div role="listbox" hidden></div></div>

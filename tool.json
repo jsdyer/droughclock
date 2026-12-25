@@ -1,7 +1,7 @@
 {
   "id": "droughtclock",
   "title": "Drought Clock",
-  "description": "Compare drought history in two Canadian communities. Find the longest dry spells and see how this month compares with earlier years.",
+  "description": "Pick two Canadian communities. Replay the monthly drought maps or guess which place had the longer drought in five rounds.",
   "category": "explorers",
   "tags": [
     "Canadian Drought Monitor",
@@ -12,7 +12,10 @@
     "agriculture",
     "rainfall",
     "soil moisture",
-    "dry spells"
+    "dry spells",
+    "drought replay",
+    "drought quiz",
+    "community drought comparison"
   ],
   "icon": "map",
   "url": "/droughtclock/",

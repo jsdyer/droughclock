@@ -3,10 +3,18 @@
 [Look up two Canadian communities](https://coolcode.ca/droughtclock/) · [Kamloops and Kelowna in November 2026](https://coolcode.ca/droughtclock/#a=5989045&b=5990579&m=2026-11&t=1)
 
 <!-- coolcode:guide -->
-In November 2026, the Kamloops point had been in moderate or worse drought for 18 consecutive months, starting in June 2025. Kelowna’s longest observed run through that edition was 23 months, from September 2022 to July 2024. Try the severe threshold to see which months still qualify. A blank background cell has no assigned dry class. A dash means the map is unavailable, outside the frame or explicitly unanalysed there.
+Press Replay longest or play five rounds. The Kamloops point had 18 consecutive months of moderate or worse drought from June 2025 through November 2026. The Kelowna point had 23 from September 2022 through July 2024. Choose Explore all places to compare two hometowns and change the threshold. A dot marks a background cell with no assigned dry class. A dash means the map is unavailable, outside the frame or explicitly unanalysed there.
 <!-- /coolcode:guide -->
 
-Each ring starts at January and follows a calendar year. Select any month, step across years or jump to the latest occurrence of the longest run. The threshold controls the run and the same-month comparison over the full archive. D0 represents abnormally dry conditions, while D1 through D4 represent moderate through exceptional drought. Drought can extend across a year boundary. Unavailable values break consecutive runs and are excluded from same-month counts. Background cells count as having no D0–D4 designation. They may include shoreline, water and unmapped locations.
+[Play five rounds](https://coolcode.ca/droughtclock/#a=5989045&b=5990579&m=2026-11&t=1&edition=2026-11&guess=1) · [Inspect the first result](https://coolcode.ca/droughtclock/#a=5989045&b=5990579&m=2026-11&t=1&edition=2026-11) · [Langley and Halifax in December 2023](https://coolcode.ca/droughtclock/#a=6049429&b=6324729&m=2023-12&t=1)
+
+## Replay and challenge
+
+Select two community points. Play advances their map classes month by month. The landscapes are symbolic. They change colour with the mapped class and do not represent measured precipitation, vegetation or soil moisture at a property. The timeline marker follows the selected month. A bracket marks the longest observed run within the displayed period. Replay longest plays that run for both places and stops at its last month. The threshold applies to consecutive months, while the scenery and monthly strips always show the original map classes.
+
+The five questions use the [fixed November 2026 edition](web/data/duel-2026-11.json), extracted from [the source archive at the review commit](https://github.com/jsdyer/droughtclock/blob/ae654a4b13e58f1f759a9d3264ace955b013fa83/web/data/samples.json). It includes 59 monthly maps for ten points. Each round compares the longest uninterrupted D1–D4 run inside January 2022 through November 2026. Runs that meet either boundary may extend beyond the period. No round has missing samples. Each correct choice earns one point. No score is saved or shared. Explore all places restores the full updated archive. The calendar, CSV, map links and calculated runs use the selected edition.
+
+Each ring starts at January and follows a calendar year. Select any month, step across years or jump to the latest occurrence of the longest run. The threshold controls the run and same-month comparison over the active period. D0 represents abnormally dry conditions, while D1 through D4 represent moderate through exceptional drought. Drought can extend across a year boundary. Unavailable values break consecutive runs and are excluded from same-month counts. Background cells count as having no D0–D4 designation. They may include shoreline, water and unmapped locations.
 
 ## How to reproduce the comparison
 
@@ -17,6 +25,8 @@ The browser loads all points and samples from static files. No third-party looku
 ## Expand or customize
 
 Edit web/config.json to add another labelled pair of numeric IDs from the places list. The first pair loads by default. The archive is independent of examples. All included Canadian GeoNames populated places with type PPL, PPLC or PPLA through PPLA4 and a recognized province or territory can be searched. Names may repeat. Match coordinates to distinguish them.
+
+To reproduce the challenge, run `python scripts/pin_duel.py 2022-01 2026-11` in a temporary checkout with the cited source data and the output file absent. The script refuses to replace an existing edition. To make a new challenge, preserve the original file and URL route, edit `rounds` in web/config.json with complete pairs of place IDs, run the script with the new first and last YYYY-MM arguments and set `edition` to the new last month. Keep earlier named editions selectable by adding their keys to the URL loader before changing the default. Update the round labels, tests and guide. Inspect the map filenames, stored coordinates and values before publishing. A routine scheduled map refresh leaves the game questions alone.
 
 With Python 3.12 run `python -m pip install -r requirements.txt` then `python scripts/refresh.py`. That command checks the directory, downloads any new or changed maps and rechecks the latest two. Use `--all` for a comprehensive recheck. The collector fails if a previous month disappears or the grid format changes. A replaced sample file is saved by its old hash under web/data/revisions/. Neither old samples nor dated checks are discarded from Git history. Source raster binaries are linked and hashed rather than stored. To change the point inventory, retain the former data directory as a versioned edition first, then rebuild into an empty web/data directory with the reviewed point filter. This downloads the GeoNames snapshot and the entire AAFC map archive. The fixed point inventory prevents historical reordering on ordinary updates.
 
